@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TERRIS: Anti-Gravity Tetris</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;700&family=Space+Grotesk:wght@700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="stars"></div>
+    <div class="background-overlay"></div>
+    
+    <!-- Red Alert Overlay -->
+    <div id="storm-alert" class="storm-overlay hidden"></div>
+
+    <div class="game-wrapper">
+        <div class="side-panel left-panel">
+            <h1 class="logo">TERRIS</h1>
+            
+            <div class="glass-box warning-box" id="gravity-status-box">
+                <h2>GRAVITY</h2>
+                <div id="gravity-status" class="status-normal">NORMAL</div>
+                <div class="progress-bar-container">
+                    <div id="storm-progress" class="progress-bar"></div>
+                </div>
+                <h3 class="storm-text">AETHER STORM INBOUND</h3>
+            </div>
+
+            <div class="glass-box score-box">
+                <h2>SCORE</h2>
+                <div id="score" class="digital-text">0</div>
+            </div>
+            
+            <div class="glass-box level-box">
+                <h2>LEVEL</h2>
+                <div id="level" class="digital-text">1</div>
+            </div>
+        </div>
+        
+        <div class="game-board-container" id="board-container">
+            <canvas id="tetris" width="300" height="600"></canvas>
+            
+            <div id="game-over" class="overlay hidden">
+                <h2>CORE FAILURE</h2>
+                <p>Final Score: <span id="final-score">0</span></p>
+                <button id="restart-btn" class="action-btn">Reboot System</button>
+            </div>
+        </div>
+
+        <div class="side-panel right-panel">
+            <div class="glass-box next-box">
+                <h2>NEXT</h2>
+                <canvas id="next-piece" width="120" height="120"></canvas>
+            </div>
+            
+            <div class="glass-box lines-box">
+                <h2>LINES CLEARED</h2>
+                <div id="lines" class="digital-text">0</div>
+            </div>
+
+            <div class="controls-guide glass-box">
+                <h3>CONTROLS</h3>
+                <ul>
+                    <li><span class="key">←</span> <span class="key">→</span> Move</li>
+                    <li><span class="key">↑</span> Rotate</li>
+                    <li><span class="key">↓</span> Accelerate Fall</li>
+                    <li><span class="key">Space</span> Instant Anchor (Hard Drop)</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
